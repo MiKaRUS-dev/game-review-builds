@@ -1,0 +1,20 @@
+Carbine and enemy rifle recordings from The Free Firearm Sound Library.
+Recorded by Ben Jaszczak, Brian Nelson, Kevin Heras, and Matthew Nanney.
+Released under CC0 1.0 (public domain dedication).
+https://creativecommons.org/publicdomain/zero/1.0/
+https://opengameart.org/content/the-free-firearm-sound-library
+
+carbine.wav: Prepared SFX Library/Marlin 336/I_17P.wav, first gunshot.
+enemy-rifle.wav: Prepared SFX Library/Arisaka/E_18P.wav, first gunshot.
+
+Edits: isolated shot, mono downmix, high/low-pass filtering, level reduction,
+short tail fade, 44.1 kHz 16-bit PCM WAV. No synthesized shot replaces the recording.
+
+Additional effects from 80 CC0 RPG SFX by rubberduck, CC0 1.0.
+https://opengameart.org/content/80-cc0-rpg-sfx
+https://creativecommons.org/publicdomain/zero/1.0/
+command-brass.wav: metal_03.ogg; tether-chain.wav: chain_02.ogg;
+coin.wav: item_coins_01.ogg; xp.wav: item_gem_03.ogg;
+hurt.wav: blade_02.ogg; break-wood.wav: wood_02.ogg.
+Edits: silence removal, short trim, filtering, attack/release fades,
+peak reduction, mono 44.1 kHz PCM WAV. No synthesized effects.

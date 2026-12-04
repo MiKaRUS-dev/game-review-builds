@@ -1,0 +1,14 @@
+Music by Kevin MacLeod (incompetech.com):
+- Lord of the Land — ISRC USUAN1400022
+- The Descent — ISRC USUAN1200094
+- Five Armies — ISRC USUAN1100875
+
+Licensed under Creative Commons: By Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Creator and source catalogue: https://incompetech.com/music/royalty-free/
+Creator's attribution instructions: https://incompetech.com/music/royalty-free/faq.html
+
+Distribution copies have been trimmed to remove leading/trailing silence,
+loudness-normalized, and encoded as 128 kb/s MP3. No music was composed or
+generated for this game. The runtime changes volume and crossfades recordings.

@@ -1,0 +1,4 @@
+// Keep the old save as a recovery copy. An open v1 tab cannot overwrite the new garden.
+const KEY='last-ember-garden-v2',LEGACY='last-ember-garden-v1';
+const envelope=v=>v&&typeof v==='object'&&!Array.isArray(v)&&(v.meta&&typeof v.meta==='object'&&!Array.isArray(v.meta)||v.run&&typeof v.run==='object'||Array.isArray(v.history));
+export const platform={available:true,load(){try{for(const key of [KEY,LEGACY]){const raw=localStorage.getItem(key);try{const value=JSON.parse(raw||'null');if(envelope(value)){this.available=true;return value;}}catch{/* Try the preserved legacy copy. */}}this.available=true;return null;}catch{this.available=false;return null;}},save(value){try{localStorage.setItem(KEY,JSON.stringify(value));this.available=true;return true;}catch{this.available=false;return false;}},gameplayStart(){},gameplayStop(){}};
