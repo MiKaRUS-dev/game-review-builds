@@ -1,0 +1,1 @@
+(()=>{let theme='dark';try{const raw=JSON.parse(localStorage.getItem('spark-workshop-v1'));if([1,2,3].includes(raw?.version)&&raw.settings?.theme==='light')theme='light';}catch{}document.documentElement.dataset.theme=theme;})();

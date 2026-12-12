@@ -1,0 +1,22 @@
+// Authored factory plans. Missing machines also remove their belts and controls.
+const plan=(name,points,features,via={})=>({name,points,features,via});
+export const layouts=[
+ plan('Развилка отделки',{source:[.14,.23],assembly:[.44,.23],a:[.78,.23],paint:[.78,.49],b:[.44,.55],pack:[.44,.79],ship:[.78,.79],buffer:[.14,.55]},['paint'],{bypass:[[.44,.38]],paintOut:[[.78,.55]]}),
+ plan('Деревянная петля',{source:[.15,.22],assembly:[.49,.22],a:[.81,.22],polish:[.81,.49],b:[.49,.51],pack:[.18,.79],ship:[.53,.79],buffer:[.15,.51]},['polish'],{bypass:[[.49,.36]],packIn:[[.18,.51]]}),
+ plan('Испытательный зигзаг',{source:[.16,.22],assembly:[.48,.22],a:[.8,.22],b:[.8,.43],test:[.48,.50],pack:[.48,.78],ship:[.8,.78],buffer:[.16,.51]},['test'],{bypass:[[.8,.33]],testIn:[[.8,.50]]}),
+ plan('Два крыла',{source:[.17,.20],assembly:[.5,.20],a:[.5,.36],paint:[.18,.46],polish:[.82,.46],b:[.5,.65],pack:[.5,.83],ship:[.82,.83],buffer:[.17,.75]},['paint','polish','hold'],{paintIn:[[.18,.36]],polishIn:[[.82,.36]],paintOut:[[.18,.65]],polishOut:[[.82,.65]]}),
+ plan('Почтовый цех',{source:[.16,.23],assembly:[.49,.23],a:[.81,.23],paint:[.81,.47],b:[.49,.48],stamp:[.49,.70],pack:[.17,.83],ship:[.81,.83],buffer:[.17,.50]},['paint','stamp'],{packIn:[[.17,.70]],ship:[[.49,.92],[.81,.92]]}),
+ plan('Проверка партии',{source:[.81,.20],assembly:[.49,.20],a:[.17,.20],paint:[.17,.43],b:[.49,.43],test:[.81,.49],pack:[.49,.80],ship:[.81,.80],buffer:[.17,.76]},['paint','test','hold']),
+ plan('Мастерская дерева',{source:[.17,.20],assembly:[.49,.20],a:[.81,.20],polish:[.81,.45],b:[.49,.44],stamp:[.49,.67],pack:[.17,.82],ship:[.81,.82],buffer:[.17,.48]},['polish','stamp','hold'],{ship:[[.49,.92],[.81,.92]]}),
+ plan('Склад приоритета',{source:[.17,.20],assembly:[.49,.20],a:[.81,.20],paint:[.81,.47],b:[.49,.48],test:[.49,.70],pack:[.81,.84],ship:[.17,.84],buffer:[.17,.49]},['paint','test','hold'],{ship:[[.81,.93],[.17,.93]]}),
+ plan('Зеркальный цех',{source:[.82,.20],assembly:[.5,.20],a:[.5,.35],paint:[.82,.45],polish:[.18,.45],b:[.5,.64],stamp:[.18,.71],pack:[.5,.84],ship:[.82,.84],buffer:[.82,.65]},['paint','polish','stamp','hold']),
+ plan('Точная доставка',{source:[.17,.20],assembly:[.49,.20],a:[.81,.20],paint:[.81,.43],b:[.49,.43],stamp:[.49,.66],pack:[.81,.83],ship:[.17,.83],buffer:[.17,.48]},['paint','stamp','hold'],{ship:[[.81,.93],[.17,.93]]}),
+ plan('Полный цикл',{source:[.16,.17],assembly:[.49,.17],a:[.49,.31],paint:[.81,.40],polish:[.17,.40],b:[.49,.52],test:[.81,.64],stamp:[.49,.75],pack:[.17,.85],ship:[.81,.88],buffer:[.17,.63]},['paint','polish','test','stamp','hold'],{paintIn:[[.81,.31]],polishIn:[[.17,.31]],ship:[[.17,.95],[.81,.95]]}),
+ plan('Праздничная мастерская',{source:[.83,.17],assembly:[.5,.17],a:[.5,.31],paint:[.18,.40],polish:[.82,.40],b:[.5,.52],test:[.18,.64],stamp:[.5,.75],pack:[.82,.85],ship:[.18,.88],buffer:[.82,.63]},['paint','polish','test','stamp','hold'],{paintIn:[[.18,.31]],polishIn:[[.82,.31]],ship:[[.82,.95],[.18,.95]]})
+];
+export const layoutFor=index=>layouts[index];
+export const has=(index,feature)=>layouts[index].features.includes(feature);
+for(const l of layouts)if(l.features.includes('stamp')){[l.points.pack,l.points.stamp]=[l.points.stamp,l.points.pack];delete l.via.packIn;delete l.via.ship;}
+export function machineEdges(index){const f=layoutFor(index).features;return {feed:['source','assembly'],toA:['assembly','a'],bypass:['a','b'],...(f.includes('paint')?{paintIn:['a','paint'],paintOut:['paint','b']}:{}),...(f.includes('polish')?{polishIn:['a','polish'],polishOut:['polish','b']}:{}),...(f.includes('test')?{testIn:['b','test']}:{}),packIn:[f.includes('test')?'test':'b','pack'],...(f.includes('stamp')?{stampIn:['pack','stamp']}:{}),ship:[f.includes('stamp')?'stamp':'pack','ship'],hold:['b','buffer'],release:['buffer','b'],reject:['ship','buffer'],repair:['buffer','source']};}
+export const edgesFor=machineEdges;
+export function planIcon(index){const l=layoutFor(index),edges=machineEdges(index);return '<svg class="plan-icon" viewBox="0 0 100 100" aria-hidden="true">'+Object.entries(edges).filter(([k])=>!['repair','reject','release'].includes(k)&&(k!=='hold'||has(index,'hold'))&&(k!=='bypass'||!has(index,'polish')||!has(index,'paint'))).map(([k,[a,b]])=>'<polyline points="'+[l.points[a],...(l.via[k]||[]),l.points[b]].map(p=>p.map(n=>n*100).join(',')).join(' ')+'"/>').join('')+Object.entries(l.points).filter(([k])=>!['source','a','b','buffer','ship'].includes(k)).map(([k,p])=>'<circle cx="'+p[0]*100+'" cy="'+p[1]*100+'" r="5" class="node-'+k+'"/>').join('')+'</svg>';}
